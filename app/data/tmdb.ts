@@ -4,8 +4,6 @@ const API = "https://api.themoviedb.org/3";
 const REGION = "FR";
 export const SHOW_COUNT = 12;
 
-export type Credentials = { token?: string; apiKey?: string };
-
 /** The parts of TMDB's /tv/{id} response that we use. */
 export type TmdbShow = {
   id: number;
@@ -74,23 +72,21 @@ export function toShow(d: TmdbShow): Show {
 async function get<T>(
   path: string,
   params: Record<string, string>,
-  { token, apiKey }: Credentials,
+  token: string,
 ): Promise<T> {
   const url = new URL(API + path);
   url.search = new URLSearchParams({
     language: "en-US",
     ...params,
-    ...(!token && apiKey && { api_key: apiKey }),
   }).toString();
   const res = await fetch(url, {
-    headers: token ? { authorization: `Bearer ${token}` } : {},
+    headers: { authorization: `Bearer ${token}` },
   });
-  // Never log the URL: it can hold the API key.
   if (!res.ok) throw new Error(`TMDB ${path} answered ${res.status}`);
   return res.json() as Promise<T>;
 }
 
-export async function fetchPopularShows(auth: Credentials): Promise<Show[]> {
+export async function fetchPopularShows(token: string): Promise<Show[]> {
   const { results } = await get<{
     results: { id: number; poster_path: string | null }[];
   }>(
@@ -100,7 +96,7 @@ export async function fetchPopularShows(auth: Credentials): Promise<Show[]> {
       "vote_count.gte": "500",
       "first_air_date.gte": "2006-01-01",
     },
-    auth,
+    token,
   );
   return Promise.all(
     results
@@ -111,7 +107,7 @@ export async function fetchPopularShows(auth: Credentials): Promise<Show[]> {
           await get<TmdbShow>(
             `/tv/${id}`,
             { append_to_response: "credits,videos,watch/providers" },
-            auth,
+            token,
           ),
         ),
       ),

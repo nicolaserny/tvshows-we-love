@@ -42,7 +42,7 @@ export default function ShowPage({ loaderData }: Route.ComponentProps) {
           />
         </figure>
         <article>
-          <Link to={"/"} viewTransition className={css.back}>
+          <Link to="/" viewTransition className={css.back}>
             TV shows we <Heart />
           </Link>
           <h1 style={wordStyle(show)}>{show.name}</h1>
@@ -69,7 +69,7 @@ export default function ShowPage({ loaderData }: Route.ComponentProps) {
               </li>
             ))}
           </ul>
-          <Trailer show={show} className={css.trailer} />
+          <Trailer key={show.id} show={show} className={css.trailer} />
         </article>
       </main>
       <nav className={css.strip} aria-label="More shows">

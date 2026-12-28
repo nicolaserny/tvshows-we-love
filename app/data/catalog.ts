@@ -3,13 +3,13 @@ import { fetchPopularShows } from "./tmdb";
 import type { Show } from "./types";
 
 async function load(): Promise<Show[]> {
-  const { TMDB_TOKEN: token, API_KEY: apiKey, CONTEXT } = process.env;
-  if (token || apiKey) {
-    return fetchPopularShows({ token, apiKey });
+  const { TMDB_READ_ACCESS_TOKEN: token, CONTEXT } = process.env;
+  if (token) {
+    return fetchPopularShows(token);
   }
   // Netlify sets CONTEXT. Fail rather than put sample data on the live site.
   if (CONTEXT === "production") {
-    throw new Error("Set TMDB_TOKEN (or API_KEY) to build the production site");
+    throw new Error("Set TMDB_READ_ACCESS_TOKEN to build the production site");
   }
   return sampleShows;
 }

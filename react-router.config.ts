@@ -7,10 +7,7 @@ import { showPath } from "./app/shared/paths";
 export default {
   ssr: false,
   async prerender({ getStaticPaths }) {
-    Object.assign(
-      process.env,
-      loadEnv("production", process.cwd(), ["TMDB_", "API_KEY"]),
-    );
+    Object.assign(process.env, loadEnv("production", process.cwd(), "TMDB_"));
     const shows = await getShows();
     return [...getStaticPaths(), ...shows.map((s) => showPath(s.id))];
   },
