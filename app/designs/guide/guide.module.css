@@ -198,7 +198,10 @@
   align-items: baseline;
   gap: 0.25em;
   padding: 24px var(--gutter) 28px;
-  font-size: clamp(44px, 9vw, 136px);
+  font-size: min(
+    clamp(44px, 9vw, 136px),
+    (100vw - 2 * var(--gutter)) / (var(--word) * 0.64 + 1.6)
+  );
   border-bottom: var(--rule);
 
   & h1 {

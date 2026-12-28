@@ -30,6 +30,20 @@ export type TmdbShow = {
   };
 };
 
+/** TMDB lists every plan and reseller of a service; keep each service once. */
+const services = (d: TmdbShow) => [
+  ...new Set(
+    (d["watch/providers"].results[REGION]?.flatrate ?? []).map((p) =>
+      p.provider_name
+        .replace(
+          / (Amazon Channel|Apple TV Channel|Premium|(Standard )?with Ads)$/i,
+          "",
+        )
+        .replace(/ Plus$/, "+"),
+    ),
+  ),
+];
+
 export function toShow(d: TmdbShow): Show {
   const youtube = d.videos.results.filter((v) => v.site === "YouTube");
   const trailer =
@@ -58,9 +72,7 @@ export function toShow(d: TmdbShow): Show {
     trailer: trailer?.key ?? null,
     poster: d.poster_path,
     backdrop: d.backdrop_path,
-    watchOn: (d["watch/providers"].results[REGION]?.flatrate ?? []).map(
-      (p) => p.provider_name,
-    ),
+    watchOn: services(d),
   };
 }
 

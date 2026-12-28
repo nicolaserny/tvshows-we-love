@@ -1,11 +1,18 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import type { Show } from "../data/types";
+import { imageUrl } from "./images";
 import css from "./parts.module.css";
 
 export const years = (s: Show) =>
   s.lastYear === s.firstYear
     ? `${s.firstYear}`
     : `${s.firstYear}–${s.lastYear ?? "today"}`;
+
+/** Lets the big headings shrink so that their longest word fits on a line. */
+export const wordStyle = (s: Show) =>
+  ({
+    "--word": Math.max(...s.name.split(" ").map((w) => w.length)),
+  }) as CSSProperties;
 
 export const seasons = (s: Show) =>
   `${s.seasons} ${s.seasons === 1 ? "season" : "seasons"}`;
@@ -44,7 +51,11 @@ export function Trailer({
       ) : (
         <button type="button" onClick={() => setPlaying(true)}>
           <img
-            src={`https://i.ytimg.com/vi/${show.trailer}/hqdefault.jpg`}
+            src={
+              show.backdrop
+                ? imageUrl(show.backdrop, "w1280")
+                : `https://i.ytimg.com/vi/${show.trailer}/hqdefault.jpg`
+            }
             alt=""
             loading="lazy"
           />

@@ -52,6 +52,22 @@ test("falls back to a teaser, then to nothing", () => {
   expect(videos([])).toBeNull();
 });
 
+test("lists each streaming service once", () => {
+  const flatrate = [
+    "Netflix",
+    "Netflix Standard with Ads",
+    "Amazon Prime Video with Ads",
+    "Paramount Plus",
+    "Paramount+ Amazon Channel",
+    "Paramount Plus Apple TV channel",
+    "Paramount Plus Premium",
+  ].map((provider_name) => ({ provider_name }));
+  expect(
+    toShow({ ...raw, "watch/providers": { results: { FR: { flatrate } } } })
+      .watchOn,
+  ).toEqual(["Netflix", "Amazon Prime Video", "Paramount+"]);
+});
+
 test("a running show has no last year, and providers may be missing", () => {
   const show = toShow({
     ...raw,

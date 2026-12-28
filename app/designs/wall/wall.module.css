@@ -79,16 +79,16 @@
 }
 .sticker {
   position: absolute;
-  right: 8px;
-  bottom: 8px;
+  top: 6px;
+  right: 6px;
   display: grid;
   place-items: center;
-  width: 44px;
+  width: 38px;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: #fff;
+  background: #ffb1dc;
   color: #6d1c78;
-  font-size: 19px;
+  font-size: 17px;
   rotate: -9deg;
 }
 
@@ -147,11 +147,12 @@
     object-position: top;
   }
   & article {
+    container-type: inline-size;
     padding: 24px max(20px, 4vw) 48px;
   }
   & h1 {
     margin: 32px 0 24px;
-    font-size: clamp(60px, 9vw, 150px);
+    font-size: min(clamp(60px, 9vw, 150px), 100cqw / (var(--word) * 0.54));
   }
   & h2 {
     margin: 32px 0 10px;

@@ -3,7 +3,14 @@ import { Link } from "react-router";
 import { getShow } from "../../data/catalog";
 import { Art } from "../../shared/art";
 import { imageUrl } from "../../shared/images";
-import { Credits, Heart, seasons, Trailer, years } from "../../shared/parts";
+import {
+  Credits,
+  Heart,
+  seasons,
+  Trailer,
+  years,
+  wordStyle,
+} from "../../shared/parts";
 import { showSeo } from "../../shared/seo";
 import { homePath, showPath } from "../config";
 import type { Route } from "./+types/show";
@@ -45,7 +52,7 @@ export default function GuideShow({ loaderData }: Route.ComponentProps) {
           sizes="100vw"
           className={css.hero}
         />
-        <div className={css.heading}>
+        <div className={css.heading} style={wordStyle(show)}>
           <span className={css.rank}>{rank + 1}</span>
           <h1>{show.name}</h1>
         </div>

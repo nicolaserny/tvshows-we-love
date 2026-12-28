@@ -3,7 +3,14 @@ import "@fontsource-variable/instrument-sans";
 import { Link } from "react-router";
 import { getShow } from "../../data/catalog";
 import { Art } from "../../shared/art";
-import { Credits, Heart, seasons, Trailer, years } from "../../shared/parts";
+import {
+  Credits,
+  Heart,
+  seasons,
+  Trailer,
+  years,
+  wordStyle,
+} from "../../shared/parts";
 import { showSeo } from "../../shared/seo";
 import { homePath, showPath } from "../config";
 import type { Route } from "./+types/show";
@@ -41,7 +48,7 @@ export default function WallShow({ loaderData }: Route.ComponentProps) {
           <Link to={homePath("wall")} viewTransition className={css.back}>
             TV shows we <Heart />
           </Link>
-          <h1>{show.name}</h1>
+          <h1 style={wordStyle(show)}>{show.name}</h1>
           <p className={css.facts}>
             <b>{show.score}%</b>
             <span>
