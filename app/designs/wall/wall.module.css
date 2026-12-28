@@ -1,0 +1,237 @@
+.root {
+  min-height: calc(100dvh - var(--bar));
+  background: #8a2a96;
+  color: #fff;
+  font-family: "Instrument Sans Variable", system-ui, sans-serif;
+
+  & h1,
+  & h2,
+  & .back,
+  & .sticker,
+  & .facts b {
+    font-family: "Big Shoulders Variable", Impact, sans-serif;
+    font-weight: 900;
+    line-height: 0.86;
+  }
+}
+
+/* Twelve posters, some of them doubled, plus the title fill every row:
+   3 columns x 7, then 4 x 7, then 6 x 4. */
+.wall {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-flow: dense;
+}
+.title {
+  grid-column: span 3;
+  min-height: 50vw;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 5%;
+
+  & h1 {
+    font-size: 23cqw;
+    letter-spacing: -0.01em;
+  }
+  & h1 svg {
+    display: inline-block;
+    height: 0.62em;
+    color: #ffb1dc;
+  }
+  & p {
+    font-size: max(16px, 2.8cqw);
+    line-height: 1.35;
+  }
+}
+.poster {
+  position: relative;
+  color: #fff;
+  background: #6d1c78;
+  transition:
+    rotate 0.2s,
+    scale 0.2s;
+
+  &:hover,
+  &:focus-visible {
+    z-index: 1;
+    rotate: -2deg;
+    scale: 1.05;
+    outline: 5px solid #fff;
+    outline-offset: 0;
+  }
+  & figure {
+    margin: 0;
+    aspect-ratio: 2 / 3;
+  }
+  & figure > * {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+.wall .poster:nth-of-type(1),
+.wall .poster:nth-of-type(6) {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+.sticker {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff;
+  color: #6d1c78;
+  font-size: 19px;
+  rotate: -9deg;
+}
+
+@media (min-width: 640px) {
+  .wall {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .title {
+    grid-column: span 4;
+    min-height: 37.5vw;
+
+    & h1 {
+      font-size: 21cqw;
+    }
+  }
+  .wall .poster:nth-of-type(8),
+  .wall .poster:nth-of-type(11) {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+  .sticker {
+    width: 56px;
+    font-size: 24px;
+  }
+}
+@media (min-width: 1000px) {
+  .wall {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .title {
+    grid-column: span 3;
+    grid-row: span 2;
+    min-height: 0;
+    padding: 6%;
+
+    & h1 {
+      font-size: 33cqw;
+    }
+  }
+  .wall .poster:nth-of-type(8),
+  .wall .poster:nth-of-type(11) {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+
+.show {
+  & .big {
+    margin: 0;
+    aspect-ratio: 1;
+  }
+  & .big > * {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+  & article {
+    padding: 24px max(20px, 4vw) 48px;
+  }
+  & h1 {
+    margin: 32px 0 24px;
+    font-size: clamp(60px, 9vw, 150px);
+  }
+  & h2 {
+    margin: 32px 0 10px;
+    font-size: 28px;
+  }
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 26px;
+  text-decoration: none;
+
+  & svg {
+    height: 18px;
+    color: #ffb1dc;
+  }
+  &:hover {
+    text-decoration: underline;
+  }
+}
+.facts {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  & b {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 84px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #fff;
+    color: #6d1c78;
+    font-size: 36px;
+    rotate: -9deg;
+  }
+}
+.overview {
+  max-width: 58ch;
+  margin-top: 24px;
+  font-size: clamp(18px, 1.5vw, 22px);
+}
+.cast {
+  columns: 2 220px;
+  gap: 32px;
+
+  & li {
+    break-inside: avoid;
+    padding: 4px 0;
+  }
+}
+.trailer {
+  margin-top: 40px;
+}
+.strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.credits {
+  padding: 32px max(20px, 4vw);
+}
+
+@media (min-width: 800px) {
+  .show {
+    display: grid;
+    grid-template-columns: minmax(0, 9fr) minmax(0, 11fr);
+
+    & .big {
+      position: sticky;
+      top: 0;
+      align-self: start;
+      aspect-ratio: 2 / 3;
+      width: 100%;
+      max-height: 100dvh;
+    }
+  }
+  .strip {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}

@@ -1,6 +1,11 @@
-[[plugins]]
-  package = "netlify-plugin-gatsby-cache"
+[build]
+  command = "npm run build"
+  publish = "build/client"
+
+[build.environment]
+  NODE_VERSION = "26"
+
 [[headers]]
-  for = "/fonts/*"
+  for = "/assets/*"
   [headers.values]
     cache-control = "public, max-age=31536000, immutable"
