@@ -1,3 +1,4 @@
+import { rm } from "node:fs/promises";
 import type { Config } from "@react-router/dev/config";
 import { loadEnv } from "vite";
 import { getShows } from "./app/data/catalog";
@@ -11,4 +12,9 @@ export default {
     const shows = await getShows();
     return [...getStaticPaths(), ...shows.map((s) => showPath(s.id))];
   },
+  // Nothing uses this page, and Netlify would serve it to search engines.
+  buildEnd: ({ reactRouterConfig }) =>
+    rm(`${reactRouterConfig.buildDirectory}/client/__spa-fallback.html`, {
+      force: true,
+    }),
 } satisfies Config;

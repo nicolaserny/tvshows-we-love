@@ -8,6 +8,7 @@ import {
   ScrollRestoration,
 } from "react-router";
 import type { Route } from "./+types/root";
+import { useFocusTitle } from "./shared/focus";
 import "./root.css";
 
 export function Layout({ children }: { children: ReactNode }) {
@@ -42,6 +43,7 @@ export function Layout({ children }: { children: ReactNode }) {
 }
 
 export default function App() {
+  useFocusTitle();
   return <Outlet />;
 }
 

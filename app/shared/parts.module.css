@@ -1,6 +1,5 @@
 .trailer {
   aspect-ratio: 16 / 9;
-  overflow: hidden;
   background: #000;
 
   & iframe,
@@ -15,6 +14,10 @@
     position: relative;
     cursor: pointer;
     background: none;
+  }
+  & button:focus-visible {
+    outline: 4px solid #fff;
+    outline-offset: 4px;
   }
   & img {
     width: 100%;

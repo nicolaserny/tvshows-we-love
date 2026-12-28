@@ -36,7 +36,7 @@ export default function ShowPage({ loaderData }: Route.ComponentProps) {
           <Art
             show={show}
             rank={rank}
-            eager
+            priority="first"
             decorative
             sizes="(min-width: 800px) 45vw, 100vw"
           />
@@ -47,7 +47,10 @@ export default function ShowPage({ loaderData }: Route.ComponentProps) {
           </Link>
           <h1 style={wordStyle(show)}>{show.name}</h1>
           <p className={css.facts}>
-            <b>{show.score}%</b>
+            <b>
+              <span className="visually-hidden">Rated </span>
+              {show.score}%
+            </b>
             <span>
               {seasons(show)}, {years(show)}
               <br />
@@ -62,10 +65,11 @@ export default function ShowPage({ loaderData }: Route.ComponentProps) {
             </>
           )}
           <h2>Starring</h2>
-          <ul className={css.cast}>
+          <ul className={css.cast} role="list">
             {show.cast.map((c) => (
               <li key={c.name + c.role}>
-                <b>{c.name}</b> {c.role}
+                <b>{c.name}</b>
+                {c.role && ` as ${c.role}`}
               </li>
             ))}
           </ul>

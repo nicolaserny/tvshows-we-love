@@ -6,8 +6,8 @@ type Props = {
   show: Show;
   rank: number;
   sizes: string;
-  eager?: boolean;
-  className?: string;
+  /** "first" is the largest image of the page; "early" ones are in view. */
+  priority?: "first" | "early";
   /** Set when the show's name is already next to the image. */
   decorative?: boolean;
 };
@@ -15,28 +15,20 @@ type Props = {
 const widths = [185, 342, 500, 780];
 
 /** A TMDB poster, or a drawn stand-in when there is none. */
-export function Art({
-  show,
-  rank,
-  sizes,
-  eager,
-  className,
-  decorative,
-}: Props) {
+export function Art({ show, rank, sizes, priority, decorative }: Props) {
   const path = show.poster;
   const alt = decorative ? "" : show.name;
-  if (!path) return <Drawn {...{ show, rank, className, alt }} />;
+  if (!path) return <Drawn {...{ show, rank, alt }} />;
   return (
     <img
-      className={className}
       src={imageUrl(path, "w500")}
       srcSet={widths.map((x) => `${imageUrl(path, `w${x}`)} ${x}w`).join(", ")}
       sizes={sizes}
       width={200}
       height={300}
       alt={alt}
-      loading={eager ? "eager" : "lazy"}
-      fetchPriority={eager ? "high" : "auto"}
+      loading={priority ? "eager" : "lazy"}
+      fetchPriority={priority === "first" ? "high" : "auto"}
     />
   );
 }
@@ -79,16 +71,14 @@ const motifs: ((pop: string, ink: string) => ReactNode)[] = [
 function Drawn({
   show,
   rank,
-  className,
   alt,
-}: Pick<Props, "show" | "rank" | "className"> & { alt: string }) {
+}: Pick<Props, "show" | "rank"> & { alt: string }) {
   const { bg, ink, pop } = tint(rank);
   const words = show.name.split(" ");
   const longest = Math.max(...words.map((x) => x.length));
   const size = Math.min(40, 300 / longest, 100 / words.length);
   return (
     <svg
-      className={className}
       viewBox="0 0 200 300"
       preserveAspectRatio="xMidYMin slice"
       role={alt ? "img" : undefined}

@@ -30,3 +30,10 @@ test("finds a show by its id, and answers 404 otherwise", async () => {
   });
   await expect(getShow("0")).rejects.toMatchObject({ status: 404 });
 });
+
+test("tries again after a failure", async () => {
+  vi.stubEnv("TMDB_READ_ACCESS_TOKEN", "wrong-token");
+  await expect(getShows()).rejects.toThrow("401");
+  vi.stubEnv("TMDB_READ_ACCESS_TOKEN", TOKEN);
+  await expect(getShows()).resolves.toHaveLength(12);
+});

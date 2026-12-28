@@ -18,7 +18,12 @@ async function load(): Promise<Show[]> {
 // so the cache is global: all pages of a build must share one list of shows.
 const cache = globalThis as { __shows?: Promise<Show[]> };
 
-export const getShows = () => (cache.__shows ??= load());
+export const getShows = () =>
+  (cache.__shows ??= load().catch((error) => {
+    // Let the development server try again on the next page.
+    delete cache.__shows;
+    throw error;
+  }));
 
 export async function getShow(id: string | undefined) {
   const shows = await getShows();

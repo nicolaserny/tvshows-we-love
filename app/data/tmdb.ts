@@ -2,7 +2,7 @@ import type { Show } from "./types";
 
 const API = "https://api.themoviedb.org/3";
 const REGION = "FR";
-export const SHOW_COUNT = 12;
+const SHOW_COUNT = 12;
 
 /** The parts of TMDB's /tv/{id} response that we use. */
 export type TmdbShow = {
@@ -87,6 +87,10 @@ async function get<T>(
 }
 
 export async function fetchPopularShows(token: string): Promise<Show[]> {
+  // Node would quote a malformed header, and so the token, in the build log.
+  if (!/^[\w.-]+$/.test(token))
+    throw new Error("TMDB_READ_ACCESS_TOKEN is malformed");
+
   const { results } = await get<{
     results: { id: number; poster_path: string | null }[];
   }>(
@@ -98,18 +102,22 @@ export async function fetchPopularShows(token: string): Promise<Show[]> {
     },
     token,
   );
+  const popular = results.filter((r) => r.poster_path).slice(0, SHOW_COUNT);
+  // Fail the build, so that the last good version of the site stays online.
+  if (popular.length < SHOW_COUNT)
+    throw new Error(
+      `TMDB returned only ${popular.length} of ${SHOW_COUNT} shows`,
+    );
+
   return Promise.all(
-    results
-      .filter((r) => r.poster_path)
-      .slice(0, SHOW_COUNT)
-      .map(async ({ id }) =>
-        toShow(
-          await get<TmdbShow>(
-            `/tv/${id}`,
-            { append_to_response: "credits,videos,watch/providers" },
-            token,
-          ),
+    popular.map(async ({ id }) =>
+      toShow(
+        await get<TmdbShow>(
+          `/tv/${id}`,
+          { append_to_response: "credits,videos,watch/providers" },
+          token,
         ),
       ),
+    ),
   );
 }

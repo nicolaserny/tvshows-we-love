@@ -6,7 +6,9 @@ import css from "./parts.module.css";
 export const years = (s: Show) =>
   s.lastYear === s.firstYear
     ? `${s.firstYear}`
-    : `${s.firstYear}–${s.lastYear ?? "today"}`;
+    : s.lastYear
+      ? `${s.firstYear}–${s.lastYear}`
+      : `since ${s.firstYear}`;
 
 /** Lets the big headings shrink so that their longest word fits on a line. */
 export const wordStyle = (s: Show) =>
@@ -17,17 +19,14 @@ export const wordStyle = (s: Show) =>
 export const seasons = (s: Show) =>
   `${s.seasons} ${s.seasons === 1 ? "season" : "seasons"}`;
 
-export const Heart = ({ className }: { className?: string }) => (
-  <svg
-    className={className}
-    viewBox="0 0 33 29"
-    fill="currentColor"
-    role="img"
-    aria-label="love"
-  >
+export const Heart = () => (
+  <svg viewBox="0 0 33 29" fill="currentColor" role="img" aria-label="love">
     <path d="M31.35 6.247a9.395 9.395 0 00-2.055-2.992 9.553 9.553 0 00-3.036-2.005 9.588 9.588 0 00-3.7-.733A9.65 9.65 0 0016.5 2.652 9.65 9.65 0 0010.44.517a9.587 9.587 0 00-3.7.733 9.533 9.533 0 00-3.035 2.005A9.338 9.338 0 00.891 9.93c0 1.203.245 2.457.733 3.733.408 1.066.994 2.171 1.742 3.288 1.185 1.767 2.814 3.61 4.838 5.477 3.353 3.097 6.674 5.236 6.815 5.323l.856.55c.38.241.867.241 1.247 0l.856-.55c.14-.09 3.458-2.226 6.814-5.323 2.024-1.868 3.653-3.71 4.839-5.477.748-1.117 1.337-2.222 1.741-3.288.488-1.276.734-2.53.734-3.733a9.2 9.2 0 00-.755-3.682z" />
   </svg>
 );
+
+// The button that had the focus is gone once the player opens.
+const focus = (player: HTMLIFrameElement | null) => player?.focus();
 
 /** Loads YouTube only once the visitor asks for the video. */
 export function Trailer({
@@ -43,6 +42,7 @@ export function Trailer({
     <div className={`${css.trailer} ${className ?? ""}`}>
       {playing ? (
         <iframe
+          ref={focus}
           title={`${show.name} trailer`}
           src={`https://www.youtube-nocookie.com/embed/${show.trailer}?autoplay=1`}
           allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"

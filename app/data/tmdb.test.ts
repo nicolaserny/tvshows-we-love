@@ -68,3 +68,17 @@ test("fails when one show cannot be loaded", async () => {
   );
   await expect(fetchPopularShows(TOKEN)).rejects.toThrow();
 });
+
+test("rejects a malformed token without repeating it", async () => {
+  const error = await fetchPopularShows("se\ncret").catch((e: Error) => e);
+  expect(String(error)).toBe("Error: TMDB_READ_ACCESS_TOKEN is malformed");
+});
+
+test("fails rather than publish a short list", async () => {
+  server.use(
+    http.get("https://api.themoviedb.org/3/discover/tv", () =>
+      HttpResponse.json({ results: [{ id: 1, poster_path: "/p.jpg" }] }),
+    ),
+  );
+  await expect(fetchPopularShows(TOKEN)).rejects.toThrow("only 1 of 12");
+});

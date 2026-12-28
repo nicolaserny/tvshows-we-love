@@ -32,7 +32,7 @@ test("the wall shows twelve posters with their scores", async () => {
 test("a poster opens its show, and the brand leads back", async () => {
   renderApp("/");
   await userEvent.click(await screen.findByRole("link", { name: /^Show 3,/ }));
-  await title("Show 3");
+  expect(await title("Show 3")).toHaveFocus();
   await userEvent.click(screen.getByRole("link", { name: "TV shows we love" }));
   await title("TV shows we love");
 });
@@ -40,12 +40,14 @@ test("a poster opens its show, and the brand leads back", async () => {
 test("a show page lists its facts", async () => {
   renderApp("/tvshow/1/");
   await title("Show 1");
-  expect(screen.getByText("85%")).toBeVisible();
+  expect(screen.getByText(/Rated/).parentElement).toHaveTextContent(
+    "Rated 85%",
+  );
   expect(screen.getByText(/3 seasons, 2019–2023/)).toHaveTextContent(
     "Sci-Fi, Fantasy, Drama",
   );
   expect(screen.getByText("Canal+")).toBeVisible();
-  expect(screen.getByText("Ada")).toBeVisible();
+  expect(screen.getByRole("listitem")).toHaveTextContent("Ada as Herself");
 });
 
 test("YouTube loads only when the trailer is played", async () => {
@@ -57,6 +59,13 @@ test("YouTube loads only when the trailer is played", async () => {
     "src",
     expect.stringContaining("youtube-nocookie.com/embed/trailer"),
   );
+});
+
+test("the player takes the focus when it opens", async () => {
+  renderApp("/tvshow/1/");
+  await title("Show 1");
+  await userEvent.click(screen.getByRole("button", { name: /trailer/ }));
+  expect(screen.getByTitle("Show 1 trailer")).toHaveFocus();
 });
 
 test("moving to another show stops the trailer", async () => {

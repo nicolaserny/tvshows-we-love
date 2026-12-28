@@ -41,23 +41,33 @@ const unauthorized = (request: Request) =>
 
 /** A small TMDB: twenty popular shows, the first of them without a poster. */
 export const server = setupServer(
-  http.get(
-    `${API}/discover/tv`,
-    ({ request }) =>
+  http.get(`${API}/discover/tv`, ({ request }) => {
+    const query = new URL(request.url).searchParams;
+    const popular =
+      query.get("sort_by") === "popularity.desc" &&
+      query.get("vote_count.gte") === "500" &&
+      query.get("first_air_date.gte") === "2006-01-01";
+    return (
       unauthorized(request) ??
       HttpResponse.json({
-        results: Array.from({ length: 20 }, (_, id) => ({
+        results: Array.from({ length: popular ? 20 : 0 }, (_, id) => ({
           id,
           poster_path: id === 0 ? null : "/p.jpg",
         })),
-      }),
-  ),
-  http.get(
-    `${API}/tv/:id`,
-    ({ request, params }) =>
-      unauthorized(request) ??
-      HttpResponse.json(
-        tmdbShow({ id: Number(params.id), name: `Show ${params.id}` }),
-      ),
-  ),
+      })
+    );
+  }),
+  http.get(`${API}/tv/:id`, ({ request, params }) => {
+    const show: Partial<TmdbShow> = tmdbShow({
+      id: Number(params.id),
+      name: `Show ${params.id}`,
+    });
+    // Like TMDB, send these only when they are asked for.
+    const asked = new URL(request.url).searchParams
+      .get("append_to_response")
+      ?.split(",");
+    for (const part of ["credits", "videos", "watch/providers"] as const)
+      if (!asked?.includes(part)) delete show[part];
+    return unauthorized(request) ?? HttpResponse.json(show);
+  }),
 );

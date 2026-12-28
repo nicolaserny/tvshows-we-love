@@ -9,6 +9,15 @@ import { showPath } from "./shared/paths";
 import type { Route } from "./+types/home";
 import css from "./wall.module.css";
 
+// The widths of the tiles, as laid out in wall.module.css.
+const posterSizes = (rank: number) => {
+  if (rank === 0 || rank === 5)
+    return "(min-width: 1000px) 34vw, (min-width: 640px) 50vw, 67vw";
+  if (rank >= 10)
+    return "(min-width: 1000px) 17vw, (min-width: 640px) 50vw, 34vw";
+  return "(min-width: 1000px) 17vw, (min-width: 640px) 25vw, 34vw";
+};
+
 export const loader = () => getShows();
 export const meta = () => homeSeo();
 
@@ -18,7 +27,9 @@ export default function Home({ loaderData: shows }: Route.ComponentProps) {
       <main className={css.wall}>
         <header className={css.title}>
           <h1>
-            TV shows we <Heart />
+            TV <br />
+            shows <br />
+            we <Heart />
           </h1>
           <p>
             The {shows.length} most popular series this week. Pick a poster.
@@ -36,8 +47,8 @@ export default function Home({ loaderData: shows }: Route.ComponentProps) {
               <Art
                 show={show}
                 rank={rank}
-                eager={rank < 4}
-                sizes="(min-width: 1000px) 34vw, 67vw"
+                priority={rank === 0 ? "first" : rank < 4 ? "early" : undefined}
+                sizes={posterSizes(rank)}
               />
             </figure>
             <span className={css.sticker}>{show.score}%</span>
