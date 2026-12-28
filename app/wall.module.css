@@ -104,8 +104,8 @@
       font-size: 21cqw;
     }
   }
-  .wall .poster:nth-of-type(8),
-  .wall .poster:nth-of-type(11) {
+  .wall .poster:nth-of-type(11),
+  .wall .poster:nth-of-type(12) {
     grid-column: span 2;
     grid-row: span 2;
   }
@@ -128,8 +128,8 @@
       font-size: 33cqw;
     }
   }
-  .wall .poster:nth-of-type(8),
-  .wall .poster:nth-of-type(11) {
+  .wall .poster:nth-of-type(11),
+  .wall .poster:nth-of-type(12) {
     grid-column: auto;
     grid-row: auto;
   }
