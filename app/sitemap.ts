@@ -1,11 +1,10 @@
-import { getCatalog } from "./data/catalog";
-import { homePath, mounted, showPath } from "./designs/config";
+import { getShows } from "./data/catalog";
+import { showPath } from "./shared/paths";
 import { SITE_URL } from "./shared/seo";
 
 export async function loader() {
-  const { shows } = await getCatalog();
-  const urls = mounted
-    .flatMap((d) => [homePath(d), ...shows.map((s) => showPath(d, s.id))])
+  const shows = await getShows();
+  const urls = ["/", ...shows.map((s) => showPath(s.id))]
     .map(
       (p) =>
         `<url><loc>${SITE_URL}${p}</loc><changefreq>weekly</changefreq></url>`,

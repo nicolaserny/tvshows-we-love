@@ -25,10 +25,6 @@ Without credentials, the site runs on sample data with drawn posters. For real d
 | `npm run typecheck` | Checks the types                         |
 | `npm run format`    | Formats the code                         |
 
-## Choosing a design
-
-Three designs are built side by side, under `/wall`, `/guide` and `/zap`. To keep one, set `PICK` in `app/designs/config.ts`: it moves to the root of the site and the comparison page disappears. You can then delete the other folders in `app/designs`.
-
 ## Deploying
 
 `netlify.toml` holds the build settings. Netlify needs one environment variable: `TMDB_TOKEN`, or the older `API_KEY`. A production build fails without it, so sample data never goes live.

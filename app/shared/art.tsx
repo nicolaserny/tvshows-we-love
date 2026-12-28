@@ -5,7 +5,6 @@ import { imageUrl, tint } from "./images";
 type Props = {
   show: Show;
   rank: number;
-  kind: "poster" | "backdrop";
   sizes: string;
   eager?: boolean;
   className?: string;
@@ -13,32 +12,28 @@ type Props = {
   decorative?: boolean;
 };
 
-const widths = { poster: [185, 342, 500, 780], backdrop: [780, 1280] };
+const widths = [185, 342, 500, 780];
 
-/** A TMDB image, or a drawn stand-in when there is none. */
+/** A TMDB poster, or a drawn stand-in when there is none. */
 export function Art({
   show,
   rank,
-  kind,
   sizes,
   eager,
   className,
   decorative,
 }: Props) {
-  const path = show[kind];
+  const path = show.poster;
   const alt = decorative ? "" : show.name;
-  const [w, h] = kind === "poster" ? [2, 3] : [16, 9];
-  if (!path) return <Drawn {...{ show, rank, kind, className, alt }} />;
+  if (!path) return <Drawn {...{ show, rank, className, alt }} />;
   return (
     <img
       className={className}
-      src={imageUrl(path, kind === "poster" ? "w500" : "w1280")}
-      srcSet={widths[kind]
-        .map((x) => `${imageUrl(path, `w${x}`)} ${x}w`)
-        .join(", ")}
+      src={imageUrl(path, "w500")}
+      srcSet={widths.map((x) => `${imageUrl(path, `w${x}`)} ${x}w`).join(", ")}
       sizes={sizes}
-      width={w * 100}
-      height={h * 100}
+      width={200}
+      height={300}
       alt={alt}
       loading={eager ? "eager" : "lazy"}
       fetchPriority={eager ? "high" : "auto"}
@@ -84,41 +79,33 @@ const motifs: ((pop: string, ink: string) => ReactNode)[] = [
 function Drawn({
   show,
   rank,
-  kind,
   className,
   alt,
-}: Pick<Props, "show" | "rank" | "kind" | "className"> & { alt: string }) {
+}: Pick<Props, "show" | "rank" | "className"> & { alt: string }) {
   const { bg, ink, pop } = tint(rank);
-  const poster = kind === "poster";
   const words = show.name.split(" ");
   const longest = Math.max(...words.map((x) => x.length));
   const size = Math.min(40, 300 / longest, 100 / words.length);
   return (
     <svg
       className={className}
-      viewBox={poster ? "0 0 200 300" : "0 0 480 270"}
-      preserveAspectRatio={poster ? "xMidYMin slice" : "xMidYMid slice"}
+      viewBox="0 0 200 300"
+      preserveAspectRatio="xMidYMin slice"
       role={alt ? "img" : undefined}
       aria-hidden={alt ? undefined : true}
       aria-label={alt || undefined}
     >
-      <rect width="480" height="300" fill={poster ? bg : pop} />
-      <g
-        transform={
-          poster ? "translate(0 100)" : "translate(95 -10) scale(1.45)"
-        }
-      >
-        {motifs[rank % motifs.length]!(poster ? pop : bg, ink)}
+      <rect width="200" height="300" fill={bg} />
+      <g transform="translate(0 100)">
+        {motifs[rank % motifs.length]!(pop, ink)}
       </g>
-      {poster && (
-        <text fill={ink} fontSize={size} fontWeight="800" letterSpacing="-.5">
-          {words.map((word, i) => (
-            <tspan key={i} x="12" y={16 + size * 0.8 + i * size * 0.95}>
-              {word}
-            </tspan>
-          ))}
-        </text>
-      )}
+      <text fill={ink} fontSize={size} fontWeight="800" letterSpacing="-.5">
+        {words.map((word, i) => (
+          <tspan key={i} x="12" y={16 + size * 0.8 + i * size * 0.95}>
+            {word}
+          </tspan>
+        ))}
+      </text>
     </svg>
   );
 }

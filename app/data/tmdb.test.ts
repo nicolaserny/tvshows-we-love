@@ -4,7 +4,6 @@ import { fetchPopularShows, toShow, type TmdbShow } from "./tmdb";
 const raw: TmdbShow = {
   id: 1,
   name: "Test show",
-  tagline: "",
   overview: "About tests.",
   vote_average: 8.46,
   first_air_date: "2019-04-01",
@@ -12,10 +11,9 @@ const raw: TmdbShow = {
   in_production: false,
   number_of_seasons: 3,
   genres: [{ name: "Sci-Fi & Fantasy" }, { name: "Drama" }],
-  networks: [],
   poster_path: "/p.jpg",
   backdrop_path: null,
-  credits: { cast: [{ name: "A", character: "B", profile_path: null }] },
+  credits: { cast: [{ name: "A", character: "B" }] },
   videos: {
     results: [
       { site: "Vimeo", type: "Trailer", key: "vimeo" },
@@ -39,7 +37,6 @@ test("maps a TMDB show", () => {
     firstYear: 2019,
     lastYear: 2023,
     genres: ["Sci-Fi", "Fantasy", "Drama"],
-    network: null,
     trailer: "trailer",
     watchOn: ["Canal+"],
   });

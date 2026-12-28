@@ -1,9 +1,8 @@
-export type CastMember = { name: string; role: string; photo: string | null };
+export type CastMember = { name: string; role: string };
 
 export type Show = {
   id: number;
   name: string;
-  tagline: string;
   overview: string;
   /** 0 to 100 */
   score: number;
@@ -12,7 +11,6 @@ export type Show = {
   lastYear: number | null;
   seasons: number;
   genres: string[];
-  network: string | null;
   cast: CastMember[];
   /** YouTube video key */
   trailer: string | null;
@@ -22,5 +20,3 @@ export type Show = {
   /** Subscription services carrying the show in France */
   watchOn: string[];
 };
-
-export type Catalog = { shows: Show[]; sample: boolean };

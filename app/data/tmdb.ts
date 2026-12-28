@@ -10,7 +10,6 @@ export type Credentials = { token?: string; apiKey?: string };
 export type TmdbShow = {
   id: number;
   name: string;
-  tagline: string;
   overview: string;
   vote_average: number;
   first_air_date: string;
@@ -18,11 +17,10 @@ export type TmdbShow = {
   in_production: boolean;
   number_of_seasons: number;
   genres: { name: string }[];
-  networks: { name: string }[];
   poster_path: string | null;
   backdrop_path: string | null;
   credits: {
-    cast: { name: string; character: string; profile_path: string | null }[];
+    cast: { name: string; character: string }[];
   };
   videos: { results: { site: string; type: string; key: string }[] };
   "watch/providers": {
@@ -52,7 +50,6 @@ export function toShow(d: TmdbShow): Show {
   return {
     id: d.id,
     name: d.name,
-    tagline: d.tagline,
     overview: d.overview,
     score: Math.round(d.vote_average * 10),
     firstYear: Number(d.first_air_date.slice(0, 4)),
@@ -63,11 +60,9 @@ export function toShow(d: TmdbShow): Show {
     seasons: d.number_of_seasons,
     // TMDB joins some genres: "Sci-Fi & Fantasy"
     genres: d.genres.flatMap((g) => g.name.split(" & ")),
-    network: d.networks[0]?.name ?? null,
     cast: d.credits.cast.slice(0, 10).map((c) => ({
       name: c.name,
       role: c.character,
-      photo: c.profile_path,
     })),
     trailer: trailer?.key ?? null,
     poster: d.poster_path,

@@ -1,20 +1,18 @@
 import "@fontsource-variable/big-shoulders";
 import "@fontsource-variable/instrument-sans";
 import { Link } from "react-router";
-import { getCatalog } from "../../data/catalog";
-import { Art } from "../../shared/art";
-import { Credits, Heart } from "../../shared/parts";
-import { homeSeo } from "../../shared/seo";
-import { homePath, showPath } from "../config";
+import { getShows } from "./data/catalog";
+import { Art } from "./shared/art";
+import { Credits, Heart } from "./shared/parts";
+import { homeSeo } from "./shared/seo";
+import { showPath } from "./shared/paths";
 import type { Route } from "./+types/home";
 import css from "./wall.module.css";
 
-export const loader = () => getCatalog();
-export const meta = () => homeSeo(homePath("wall"));
+export const loader = () => getShows();
+export const meta = () => homeSeo();
 
-export default function WallHome({
-  loaderData: { shows },
-}: Route.ComponentProps) {
+export default function Home({ loaderData: shows }: Route.ComponentProps) {
   return (
     <div className={css.root}>
       <main className={css.wall}>
@@ -29,7 +27,7 @@ export default function WallHome({
         {shows.map((show, rank) => (
           <Link
             key={show.id}
-            to={showPath("wall", show.id)}
+            to={showPath(show.id)}
             viewTransition
             className={css.poster}
             aria-label={`${show.name}, rated ${show.score}%`}
@@ -38,7 +36,6 @@ export default function WallHome({
               <Art
                 show={show}
                 rank={rank}
-                kind="poster"
                 eager={rank < 4}
                 sizes="(min-width: 1000px) 34vw, 67vw"
               />

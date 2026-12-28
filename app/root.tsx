@@ -3,21 +3,16 @@ import {
   isRouteErrorResponse,
   Links,
   Meta,
-  NavLink,
   Outlet,
   Scripts,
   ScrollRestoration,
 } from "react-router";
 import type { Route } from "./+types/root";
-import { getCatalog } from "./data/catalog";
-import { designs, homePath, mounted, PICK } from "./designs/config";
 import "./root.css";
-
-export const loader = async () => ({ sample: (await getCatalog()).sample });
 
 export function Layout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={PICK ? undefined : "comparing"}>
+    <html lang="en">
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -46,22 +41,8 @@ export function Layout({ children }: { children: ReactNode }) {
   );
 }
 
-export default function App({ loaderData }: Route.ComponentProps) {
-  return (
-    <>
-      {!PICK && (
-        <nav className="compare-bar" aria-label="Compare designs">
-          {mounted.map((d) => (
-            <NavLink key={d} to={homePath(d)}>
-              {designs[d].label}
-            </NavLink>
-          ))}
-          {loaderData.sample && <span>Sample data, drawn posters</span>}
-        </nav>
-      )}
-      <Outlet />
-    </>
-  );
+export default function App() {
+  return <Outlet />;
 }
 
 export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {

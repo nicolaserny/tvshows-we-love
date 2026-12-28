@@ -1,7 +1,7 @@
 export const imageUrl = (path: string, size: string) =>
   `https://image.tmdb.org/t/p/${size}${path}`;
 
-// Flat grounds and inks. Used by the Zap design and by the drawn posters.
+// Colours of the drawn posters.
 const tints = [
   { bg: "#0f5c8c", ink: "#ffffff", pop: "#ffd23f" },
   { bg: "#f2b632", ink: "#2a1405", pop: "#c5321f" },

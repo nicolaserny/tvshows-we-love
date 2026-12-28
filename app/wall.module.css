@@ -1,5 +1,5 @@
 .root {
-  min-height: calc(100dvh - var(--bar));
+  min-height: 100dvh;
   background: #8a2a96;
   color: #fff;
   font-family: "Instrument Sans Variable", system-ui, sans-serif;
