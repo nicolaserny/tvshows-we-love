@@ -29,20 +29,30 @@ export default function ShowPage({ loaderData }: Route.ComponentProps) {
   return (
     <div className={css.root}>
       <main className={css.show}>
-        <figure
-          className={css.big}
-          style={{ viewTransitionName: `poster-${show.id}` }}
-        >
-          <Art
-            show={show}
-            rank={rank}
-            priority="first"
-            decorative
-            sizes="(min-width: 800px) 45vw, 100vw"
-          />
-        </figure>
-        <article>
+        <div className={css.big}>
           <Link to="/" viewTransition className={css.back}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M11 5l-7 7 7 7M4 12h16"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+              />
+            </svg>
+            All shows
+          </Link>
+          <figure style={{ viewTransitionName: `poster-${show.id}` }}>
+            <Art
+              show={show}
+              rank={rank}
+              priority="first"
+              decorative
+              sizes="(min-width: 800px) 45vw, 100vw"
+            />
+          </figure>
+        </div>
+        <article>
+          <Link to="/" viewTransition className={css.brand}>
             TV shows we <Heart />
           </Link>
           <h1 style={wordStyle(show)}>{show.name}</h1>

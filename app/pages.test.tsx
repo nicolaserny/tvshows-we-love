@@ -20,11 +20,11 @@ const serveShow = (overrides: Parameters<typeof tmdbShow>[0]) =>
     ),
   );
 
-test("the wall shows twelve posters with their scores", async () => {
+test("the wall shows twenty posters with their scores", async () => {
   renderApp("/");
   await title("TV shows we love");
   const posters = within(screen.getByRole("main")).getAllByRole("link");
-  expect(posters).toHaveLength(12);
+  expect(posters).toHaveLength(20);
   expect(posters[0]).toHaveAccessibleName("Show 1, rated 85%");
   expect(posters[0]).toHaveAttribute("href", "/tvshow/1/");
 });
@@ -35,6 +35,15 @@ test("a poster opens its show, and the brand leads back", async () => {
   expect(await title("Show 3")).toHaveFocus();
   await userEvent.click(screen.getByRole("link", { name: "TV shows we love" }));
   await title("TV shows we love");
+});
+
+test("the back button returns to the poster that was opened", async () => {
+  renderApp("/");
+  await userEvent.click(await screen.findByRole("link", { name: /^Show 18,/ }));
+  await title("Show 18");
+  await userEvent.click(screen.getByRole("link", { name: "All shows" }));
+  await title("TV shows we love");
+  expect(screen.getByRole("link", { name: /^Show 18,/ })).toHaveFocus();
 });
 
 test("a show page lists its facts", async () => {

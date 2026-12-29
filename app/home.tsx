@@ -9,14 +9,9 @@ import { showPath } from "./shared/paths";
 import type { Route } from "./+types/home";
 import css from "./wall.module.css";
 
-// The widths of the tiles, as laid out in wall.module.css.
-const posterSizes = (rank: number) => {
-  if (rank === 0 || rank === 5)
-    return "(min-width: 1000px) 34vw, (min-width: 640px) 50vw, 67vw";
-  if (rank >= 10)
-    return "(min-width: 1000px) 17vw, (min-width: 640px) 50vw, 34vw";
-  return "(min-width: 1000px) 17vw, (min-width: 640px) 25vw, 34vw";
-};
+// The shows on a double tile. With the title, they fill every row of the wall
+// exactly, whether it has 3, 4 or 6 columns.
+const doubled = [0, 6, 13, 17];
 
 export const loader = () => getShows();
 export const meta = () => homeSeo();
@@ -25,7 +20,7 @@ export default function Home({ loaderData: shows }: Route.ComponentProps) {
   return (
     <div className={css.root}>
       <main className={css.wall}>
-        <header className={css.title}>
+        <header className={`${css.title} ${css.double}`}>
           <h1>
             TV <br />
             shows <br />
@@ -40,15 +35,19 @@ export default function Home({ loaderData: shows }: Route.ComponentProps) {
             key={show.id}
             to={showPath(show.id)}
             viewTransition
-            className={css.poster}
+            className={`${css.poster} ${doubled.includes(rank) ? css.double : ""}`}
             aria-label={`${show.name}, rated ${show.score}%`}
           >
             <figure style={{ viewTransitionName: `poster-${show.id}` }}>
               <Art
                 show={show}
                 rank={rank}
-                priority={rank === 0 ? "first" : rank < 4 ? "early" : undefined}
-                sizes={posterSizes(rank)}
+                priority={rank === 0 ? "first" : rank < 5 ? "early" : undefined}
+                sizes={
+                  doubled.includes(rank)
+                    ? "(min-width: 1000px) 34vw, (min-width: 640px) 50vw, 67vw"
+                    : "(min-width: 1000px) 17vw, (min-width: 640px) 25vw, 34vw"
+                }
               />
             </figure>
             <span className={css.sticker}>{show.score}%</span>

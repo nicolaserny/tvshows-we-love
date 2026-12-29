@@ -2,7 +2,7 @@ import type { Show } from "./types";
 
 const API = "https://api.themoviedb.org/3";
 const REGION = "FR";
-const SHOW_COUNT = 12;
+const SHOW_COUNT = 20;
 
 /** The parts of TMDB's /tv/{id} response that we use. */
 export type TmdbShow = {
@@ -91,18 +91,29 @@ export async function fetchPopularShows(token: string): Promise<Show[]> {
   if (!/^[\w.-]+$/.test(token))
     throw new Error("TMDB_READ_ACCESS_TOKEN is malformed");
 
-  const { results } = await get<{
-    results: { id: number; poster_path: string | null }[];
-  }>(
-    "/discover/tv",
-    {
-      sort_by: "popularity.desc",
-      "vote_count.gte": "500",
-      "first_air_date.gte": "2006-01-01",
-    },
-    token,
+  // A page holds 20 shows. The second one replaces those without a poster.
+  const pages = await Promise.all(
+    ["1", "2"].map((page) =>
+      get<{ results: { id: number; poster_path: string | null }[] }>(
+        "/discover/tv",
+        {
+          sort_by: "popularity.desc",
+          "vote_count.gte": "500",
+          "first_air_date.gte": "2006-01-01",
+          page,
+        },
+        token,
+      ),
+    ),
   );
-  const popular = results.filter((r) => r.poster_path).slice(0, SHOW_COUNT);
+  // A show can move from one page to the next between the two requests.
+  const ids = new Set(
+    pages
+      .flatMap((p) => p.results)
+      .filter((r) => r.poster_path)
+      .map((r) => r.id),
+  );
+  const popular = [...ids].slice(0, SHOW_COUNT);
   // Fail the build, so that the last good version of the site stays online.
   if (popular.length < SHOW_COUNT)
     throw new Error(
@@ -110,7 +121,7 @@ export async function fetchPopularShows(token: string): Promise<Show[]> {
     );
 
   return Promise.all(
-    popular.map(async ({ id }) =>
+    popular.map(async (id) =>
       toShow(
         await get<TmdbShow>(
           `/tv/${id}`,

@@ -35,5 +35,5 @@ test("tries again after a failure", async () => {
   vi.stubEnv("TMDB_READ_ACCESS_TOKEN", "wrong-token");
   await expect(getShows()).rejects.toThrow("401");
   vi.stubEnv("TMDB_READ_ACCESS_TOKEN", TOKEN);
-  await expect(getShows()).resolves.toHaveLength(12);
+  await expect(getShows()).resolves.toHaveLength(20);
 });

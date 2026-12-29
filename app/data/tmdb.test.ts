@@ -50,10 +50,10 @@ test("a running show has no last year, and providers may be missing", () => {
   expect(show.watchOn).toEqual([]);
 });
 
-test("fetches twelve shows with a poster, in popularity order", async () => {
+test("fetches twenty shows with a poster, in popularity order", async () => {
   const shows = await fetchPopularShows(TOKEN);
   expect(shows.map((s) => s.id)).toEqual(
-    Array.from({ length: 12 }, (_, i) => i + 1),
+    Array.from({ length: 20 }, (_, i) => i + 1),
   );
 });
 
@@ -80,5 +80,5 @@ test("fails rather than publish a short list", async () => {
       HttpResponse.json({ results: [{ id: 1, poster_path: "/p.jpg" }] }),
     ),
   );
-  await expect(fetchPopularShows(TOKEN)).rejects.toThrow("only 1 of 12");
+  await expect(fetchPopularShows(TOKEN)).rejects.toThrow("only 1 of 20");
 });

@@ -2,7 +2,7 @@
 
 # TV Shows we love
 
-This is the website for [tvshows-welove.fr](https://www.tvshows-welove.fr/): the 12 most popular TV shows, with ratings, cast, trailers and where to watch them in France.
+This is the website for [tvshows-welove.fr](https://www.tvshows-welove.fr/): the 20 most popular TV shows, with ratings, cast, trailers and where to watch them in France.
 
 ![The wall of posters on the home page](docs/screenshots/home-desktop.jpg)
 

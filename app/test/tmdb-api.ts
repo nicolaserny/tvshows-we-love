@@ -39,7 +39,7 @@ const unauthorized = (request: Request) =>
     ? undefined
     : HttpResponse.json({ status_code: 7 }, { status: 401 });
 
-/** A small TMDB: twenty popular shows, the first of them without a poster. */
+/** A small TMDB: pages of twenty popular shows, the very first without a poster. */
 export const server = setupServer(
   http.get(`${API}/discover/tv`, ({ request }) => {
     const query = new URL(request.url).searchParams;
@@ -50,9 +50,10 @@ export const server = setupServer(
     return (
       unauthorized(request) ??
       HttpResponse.json({
-        results: Array.from({ length: popular ? 20 : 0 }, (_, id) => ({
-          id,
-          poster_path: id === 0 ? null : "/p.jpg",
+        results: Array.from({ length: popular ? 20 : 0 }, (_, i) => ({
+          // The last show of a page comes back as the first of the next one.
+          id: i + 19 * (Number(query.get("page")) - 1),
+          poster_path: i === 0 && query.get("page") === "1" ? null : "/p.jpg",
         })),
       })
     );

@@ -35,7 +35,10 @@ export function Layout({ children }: { children: ReactNode }) {
       </head>
       <body>
         {children}
-        <ScrollRestoration />
+        {/* The home page always opens where it was left. */}
+        <ScrollRestoration
+          getKey={({ pathname, key }) => (pathname === "/" ? pathname : key)}
+        />
         <Scripts />
       </body>
     </html>
