@@ -1,0 +1,9 @@
+{
+  "name": "TV Shows we 💜",
+  "short_name": "tvshowswelove",
+  "start_url": "/",
+  "display": "minimal-ui",
+  "background_color": "#ffffff",
+  "theme_color": "#8a2a96",
+  "icons": [{ "src": "/favicon.png", "sizes": "395x395", "type": "image/png" }]
+}

@@ -1,0 +1,240 @@
+.root {
+  overflow-x: clip;
+  min-height: 100dvh;
+  background: #8a2a96;
+  color: #fff;
+  font-family: "Instrument Sans Variable", system-ui, sans-serif;
+
+  & h1,
+  & h2,
+  & .brand,
+  & .sticker,
+  & .facts > b {
+    font-family: "Big Shoulders Variable", Impact, sans-serif;
+    font-weight: 900;
+    line-height: 0.86;
+  }
+}
+
+.wall {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-flow: dense;
+}
+.double {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+.title {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 8%;
+
+  & h1 {
+    font-size: 33cqw;
+    letter-spacing: -0.01em;
+    /* Fixed lines: the block keeps its height while the font loads. */
+    white-space: nowrap;
+  }
+  & h1 svg {
+    display: inline-block;
+    height: 0.62em;
+    color: #ffb1dc;
+  }
+  & p {
+    font-size: max(16px, 4.2cqw);
+    line-height: 1.35;
+  }
+}
+.poster {
+  position: relative;
+  color: #fff;
+  background: #6d1c78;
+  transition:
+    rotate 0.2s,
+    scale 0.2s;
+
+  &:hover,
+  &:focus-visible {
+    z-index: 1;
+    rotate: -2deg;
+    scale: 1.05;
+    outline: 5px solid #fff;
+    outline-offset: 0;
+    box-shadow: 0 0 0 8px #111;
+  }
+  & figure {
+    margin: 0;
+    aspect-ratio: 2 / 3;
+  }
+  & figure > * {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+.sticker {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 2.25em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffb1dc;
+  color: #6d1c78;
+  font-size: 17px;
+  rotate: -9deg;
+}
+
+@media (min-width: 640px) {
+  .wall {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .sticker {
+    font-size: 24px;
+  }
+}
+@media (min-width: 1000px) {
+  .wall {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+.show {
+  & .big {
+    position: relative;
+    margin: 0;
+    aspect-ratio: 1;
+  }
+  & .big figure,
+  & .big figure > * {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+  & article {
+    container-type: inline-size;
+    padding: 24px max(20px, 4vw) 48px;
+  }
+  & h1 {
+    margin: 32px 0 24px;
+    font-size: min(clamp(60px, 9vw, 150px), 100cqw / (var(--word) * 0.54));
+  }
+  & h2 {
+    margin: 32px 0 10px;
+    font-size: 28px;
+  }
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 26px;
+  text-decoration: none;
+
+  & svg {
+    height: 18px;
+    color: #ffb1dc;
+  }
+  &:hover {
+    text-decoration: underline;
+  }
+}
+/* Lies on the poster, and stays with it when it sticks to the window. */
+.back {
+  position: absolute;
+  z-index: 1;
+  top: 16px;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 20px 0 14px;
+  border-radius: 24px;
+  background: #ffb1dc;
+  color: #4a1259;
+  font-weight: 700;
+  text-decoration: none;
+
+  & svg {
+    width: 22px;
+    transition: translate 0.2s;
+  }
+  &:hover svg {
+    translate: -4px;
+  }
+  &:focus-visible {
+    outline: 4px solid #fff;
+    box-shadow: 0 0 0 8px #111;
+  }
+}
+.facts {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  & b {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.33em;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #fff;
+    color: #6d1c78;
+    font-size: 36px;
+    rotate: -9deg;
+  }
+}
+.overview {
+  max-width: 58ch;
+  margin-top: 24px;
+  font-size: clamp(18px, 1.5vw, 22px);
+}
+.cast {
+  columns: 2 220px;
+  gap: 32px;
+
+  & li {
+    break-inside: avoid;
+    padding: 4px 0;
+  }
+}
+.trailer {
+  margin-top: 40px;
+}
+.strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.credits {
+  padding: 32px max(20px, 4vw);
+}
+
+@media (min-width: 800px) {
+  .show {
+    display: grid;
+    grid-template-columns: minmax(0, 9fr) minmax(0, 11fr);
+
+    & .big {
+      position: sticky;
+      top: 0;
+      align-self: start;
+      aspect-ratio: 2 / 3;
+      width: 100%;
+      max-height: 100dvh;
+    }
+  }
+  .strip {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
