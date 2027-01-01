@@ -52,7 +52,7 @@ Without a TMDB token, the site runs on sample data with drawn posters. For real 
 `netlify.toml` holds the build settings. Netlify needs two environment variables:
 
 - `TMDB_READ_ACCESS_TOKEN`: the TMDB token. A production build fails without it, so sample data never goes live.
-- `WEEKLY_BUILD_HOOK_URL`: the full URL of a [Netlify build hook](https://docs.netlify.com/build/configure-builds/build-hooks/) for the production branch. The weekly function fails without it. Keep it secret: anyone who has it can start builds.
+- `WEEKLY_BUILD_HOOK_URL`: the full URL of a [Netlify build hook](https://docs.netlify.com/build/configure-builds/build-hooks/) for the production branch. The weekly function fails without it, and sees a new value only after the next deploy. Keep it secret: anyone who has it can start builds.
 
 ## License
 
