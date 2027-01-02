@@ -12,7 +12,7 @@ The site is fully static. At build time, [React Router](https://reactrouter.com/
 
 The list holds the most popular shows on TMDB that started in 2006 or later and have at least 500 votes.
 
-The [weekly workflow](.github/workflows/weekly.yml) starts a Netlify build every Sunday at 06:00 UTC. GitHub turns scheduled workflows off after 60 days without activity in the repository. If the shows look out of date, open "Weekly build" in the Actions tab: enable it again if it is off, or read the error of its last run. "Run workflow" there starts a build at once.
+A [Netlify scheduled function](netlify/functions/weekly-build.ts) starts a build every Sunday at 06:00 UTC. If the shows look out of date, open "weekly-build" under Functions in Netlify and read its log, then the log of the last deploy. "Run now" there starts a build at once.
 
 It is written in TypeScript with React 19, Vite and CSS Modules, and tested with Vitest, React Testing Library and MSW.
 
@@ -44,17 +44,15 @@ Without a TMDB token, the site runs on sample data with drawn posters. For real 
 | `app/data`               | The TMDB client and the sample data                       |
 | `app/shared`             | Components, page metadata and links used by several pages |
 | `app/test`               | The test setup and a fake TMDB                            |
+| `netlify/functions`      | The function that starts the weekly build                 |
 | `react-router.config.ts` | The list of pages to render                               |
 
 ## Deploying
 
-`netlify.toml` holds the build settings. Netlify needs one environment variable:
+`netlify.toml` holds the build settings. Netlify needs two environment variables:
 
 - `TMDB_READ_ACCESS_TOKEN`: the TMDB token. A production build fails without it, so sample data never goes live.
-
-The weekly workflow needs one GitHub Actions secret:
-
-- `NETLIFY_CRON_BUILD_HOOK`: the last part of a [Netlify build hook](https://docs.netlify.com/build/configure-builds/build-hooks/) URL.
+- `WEEKLY_BUILD_HOOK_URL`: the full URL of a [Netlify build hook](https://docs.netlify.com/build/configure-builds/build-hooks/) for the production branch. The weekly function fails without it, and sees a new value only after the next deploy. Keep it secret: anyone who has it can start builds.
 
 ## License
 
